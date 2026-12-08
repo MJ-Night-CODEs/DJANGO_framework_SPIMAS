@@ -4,12 +4,23 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}Django in Web Design{% endblock %}</title>
+    <style>
+        body { margin: 0; font-family: Arial, sans-serif; color: #1f2937; }
+        nav { display: flex; flex-wrap: wrap; gap: 1.25rem; padding: 1rem 1.5rem; background: #1f2937; }
+        nav a { color: white; text-decoration: none; }
+        nav a:hover, nav a:focus { text-decoration: underline; }
+        main { padding: 1.5rem; }
+        table { border-collapse: collapse; width: 100%; max-width: 900px; }
+        th, td { border: 1px solid #d1d5db; padding: 0.75rem; text-align: left; }
+        th { background: #f3f4f6; }
+    </style>
 </head>
 <body>
     <nav>
         <a href="{% url 'post_list' %}">Posts</a>
         <a href="{% url 'user_list' %}">Users</a>
         <a href="{% url 'tag_list' %}">Tags</a>
+    <a href="{% url 'admin:index' %}">Admin</a>
     </nav>
     <main>{% block content %}{% endblock %}</main>
 </body>

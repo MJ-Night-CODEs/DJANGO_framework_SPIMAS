@@ -2,11 +2,26 @@
 {% block title %}Users{% endblock %}
 {% block content %}
 <h2>Users</h2>
-<ul>
+<table>
+    <thead>
+        <tr>
+            <th scope="col">Username</th>
+            <th scope="col">Name</th>
+            <th scope="col">Email</th>
+            <th scope="col">Posts</th>
+        </tr>
+    </thead>
+    <tbody>
     {% for user in users %}
-        <li><a href="{% url 'user_posts' user.id %}">{{ user.username }}</a> ({{ user.posts.count }} posts)</li>
+        <tr>
+            <td><a href="{% url 'user_posts' user.id %}">{{ user.username }}</a></td>
+            <td>{{ user.get_full_name|default:"—" }}</td>
+            <td>{{ user.email|default:"—" }}</td>
+            <td>{{ user.posts.count }}</td>
+        </tr>
     {% empty %}
-        <li>No users yet.</li>
+        <tr><td colspan="4">No users yet.</td></tr>
     {% endfor %}
-</ul>
+    </tbody>
+</table>
 {% endblock %}
